@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pwint Phyu Sin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />  
+    <style>
+        .bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2; /* further back */
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7); 
+            z-index: -1; 
+        }
+
+        .home-section {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .text-efffect{
+            text-shadow: -2px -2px 10px #9C27B0, 2px -2px 10px #9C27B0, -2px 2px 10px #9C27B0, 2px 2px 10px #9C27B0;
+            letter-spacing: 2px;
+            font-weight:bold;
+        }
+        
+        .navbar {
+            display: flex; 
+            justify-content: space-between;
+            align-items: center; 
+            padding: 10px 20px;
+            background: #055160;
+            color: white;
+            text-shadow:none;
+        }
+
+        .left-controls {
+            display: flex;
+            gap: 10px; /* space between buttons */
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        
+        .menu {
+            display: flex; 
+            gap: 20px; 
+            list-style: none; 
+            margin: 0;
+            padding: 0;
+        }
+
+            .menu a {
+                text-decoration: none;
+                color: white;
+                transition: color 0.3s;
+            }
+
+                .menu a:hover {
+                    color: #00bcd4; /* hover effect */
+                }
+
+        
+        .cta {
+            background: #00bcd4;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+            .cta:hover {
+                background: #0097a7;
+            }
+
+        .lang, .theme {
+            background: transparent;
+            border: 1px solid #00bcd4;
+            color: #00bcd4;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+            .lang:hover, .theme:hover {
+                background: #00bcd4;
+                color: white;
+            }
+        
+        body.dark-theme {
+            background:gray;            
+        }
+
+            body.dark-theme .navbar {
+                background: gray;                
+            }
+
+    </style>
+</head>
+<body>
+    <div class="home-section">
+        <div id="overlayId" class="overlay"></div>
+    <img src="~/images/BG.jpg" alt="Profile Picture" class="bg-img">
+    <header>
+        <nav class="navbar">                      
+            <div class="left-controls">
+                    <button id="langToggle" class="lang">EN/MM</button>
+                    <button class="theme" id="themeToggle">🌙</button>
+            </div>
+               @*  <a class="navbar-brand text-efffect" asp-area="" asp-controller="Home" asp-action="Index">Pwint Phyu Sin</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button> *@
+                @* <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between"> *@
+                    <ul class="menu">
+                        <li>
+                        <a data-i18n="home" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li>
+                        <a asp-controller="Projects" asp-action="Journey">Journey</a>
+                        </li>
+                        <li>
+                        <a data-i18n="about" asp-controller="Home" asp-action="About">About</a>
+                        </li>
+                        <li>
+                        <a data-i18n="contact" asp-controller="Contact" asp-action="Contact">Hit Me Up</a>
+                        </li> 
+                    </ul>                    
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    </div>
+    @* <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - MyPortfolio - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer> *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const body = document.body;
+        const overlay=document.getElementById("overlayId");
+
+        themeToggle.addEventListener("click", () => {
+          const dark = body.classList.toggle("dark-theme");
+
+          themeToggle.textContent = dark ? "☀️" : "🌙";
+
+          overlay.classList.toggle("overlay", !dark);
+        });
+
+        const langToggle = document.getElementById("langToggle");
+        let currentLang = "en";
+
+        async function loadTranslations(lang) {
+          const response = await fetch(`lang/${lang}.json`);
+          const translations = await response.json();
+
+          document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (translations[key]) {
+              el.textContent = translations[key];
+            }
+          });
+        }
+        
+        langToggle.addEventListener("click", () => {
+          currentLang = currentLang === "en" ? "mm" : "en";
+          langToggle.textContent = currentLang.toUpperCase();
+          loadTranslations(currentLang);
+        });
+
+        loadTranslations(currentLang);
+
+
+    </script>
+
+</body>
+</html>

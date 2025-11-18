@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Contact";
+}
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<div class="spots-container">
+    @for (int i = 0; i < 20; i++)
+    {
+        <div class="star-spot"></div>
+    }
+   
+</div>
+
+<div class="container">
+    <h2>Contact Me</h2>
+    <p>If you have any questions, feel free to reach out!</p>
+
+    <!-- Email -->
+    <p>Email: <a href="mailto:pwintphyusin1996@gmail.com">pwintphyusin1996@gmail.com</a></p>
+
+    <!-- Social Media Links with Font Awesome Icons -->
+    <div class="social-icons">
+        <a href="https://www.instagram.com/phyusin21996" class="instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/pwint-phyu-sin" class="linkedin">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://www.facebook.com/pwintphyupp" class="facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+    </div>
+
+    <form method="post" asp-controller="Contact" asp-action="Submit">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="Name" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="Email" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="Message" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="mt-2 btn btn-primary">Send</button>
+    </form>
+
+</div>
+<style>
+    .social-icons {
+        margin-top: 10px;
+    }
+
+        .social-icons a {
+            font-size: 35px;
+            margin: 0 5px;
+            text-decoration: none; /* Prevent underline */
+            display: inline-block;
+        }
+
+    .instagram {
+        color: #E4405F;
+    }
+
+    .linkedin {
+        color: #0A66C2;
+    }
+
+    .facebook {
+        color: #1877F2;
+    }    
+</style>

@@ -1,0 +1,300 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="spots-container">
+    @for (int i = 0; i < 20; i++)
+    {
+        <div class="spot"></div>
+    }
+
+</div>
+<div class="star-container">   
+    @for (int i = 0; i < 20; i++)
+    {
+        <div class="star-spot"></div>
+    }
+
+</div>
+<div class="text-center">
+    <h1 data-i18n="wel" id="typingEffect1"></h1>
+    <br />
+    <h1 data-i18n="weldesc" id="typingEffect2"></h1>
+    <div class="abt-container">
+        <p class="abt-session">I'm a Senior Software Developer with over 7 years of experience, specializing in ASP.NET, ASP.NET MVC, DevExpress, and SQL Server.</p>
+    </div>
+    <!-- Running Text Effect -->
+    <div id="liveTextContainer">
+        <p id="liveText"></p>
+    </div>
+
+    <a href="/Projects/Proj" class="btn btn-primary">View My Work</a>
+</div>
+
+<style>   
+
+    #liveTextContainer, .abt-container {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+        height: 30px;
+    }
+   
+    #liveText {
+        font-size: 16px;
+        font-weight: bold;
+        position: absolute;
+        white-space: nowrap;
+        /* text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff; */
+    }
+
+    .abt-session {
+        font-size: 16px;
+        font-weight: bold;
+        position: absolute;
+        white-space: nowrap;
+        /* text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff; */
+    }
+
+    #typingEffect1, #typingEffect2 {
+        font-size: 32px;
+        font-weight: bold;
+        display: inline-block;
+        white-space: nowrap;
+        /* text-shadow: -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff, 1px 1px 0 #ffffff; */
+    }
+   
+    .spots-container {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none; 
+        z-index: 0;
+    }
+
+    .star-container {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .spot {
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        background: radial-gradient(circle, #E4405F, #E4405F 70%);
+        border-radius: 50%;
+        opacity: 1; 
+        animation: floatSpot 6s infinite alternate ease-in-out;
+    }
+    
+    @@keyframes floatSpot {
+        0%
+
+    {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateY(-50px) translateX(30px);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(50px) translateX(-30px);
+        opacity: 0.4;
+    }
+
+    }  
+   
+    /*Spot*/
+    .spot:nth-child(1) {
+        top: 10%;
+        left: 50%;
+        animation-delay: 1s;
+    }
+
+    .spot:nth-child(2) {
+        top: 30%;
+        left: 70%;
+        animation-delay: 2s;
+    }
+
+    .spot:nth-child(3) {
+        top: 60%;
+        left: 90%;
+        animation-delay: 3s;
+    }
+
+    .spot:nth-child(4) {
+        top: 80%;
+        left: 100%;
+        animation-delay: 4s;
+    }
+
+    .spot:nth-child(5) {
+        top: 90%;
+        left: 20%;
+        animation-delay: 5s;
+    }
+
+    .spot:nth-child(6) {
+        bottom: 10%;
+        right: 20%;
+        animation-delay: 1s;
+    }
+
+    .spot:nth-child(7) {
+        bottom: 30%;
+        right: 50%;
+        animation-delay: 2s;
+    }
+
+    .spot:nth-child(8) {
+        bottom: 60%;
+        right: 70%;
+        animation-delay: 3s;
+    }
+
+    .spot:nth-child(9) {
+        bottom: 80%;
+        right: 90%;
+        animation-delay: 4s;
+    }
+
+    .spot:nth-child(10) {
+        bottom: 20%;
+        right: 100%;
+        animation-delay: 5s;
+    }
+
+    .spot:nth-child(11) {
+        bottom: 10%;
+        left: 20%;
+        animation-delay: 1s;
+    }
+
+    .spot:nth-child(12) {
+        bottom: 30%;
+        left: 50%;
+        animation-delay: 2s;
+    }
+
+    .spot:nth-child(13) {
+        bottom: 60%;
+        left: 70%;
+        animation-delay: 3s;
+    }
+
+    .spot:nth-child(14) {
+        bottom: 80%;
+        left: 90%;
+        animation-delay: 4s;
+    }
+
+    .spot:nth-child(15) {
+        bottom: 20%;
+        left: 100%;
+        animation-delay: 5s;
+    }
+
+    .spot:nth-child(16) {
+        top: 10%;
+        right: 20%;
+        animation-delay: 1s;
+    }
+
+    .spot:nth-child(17) {
+        top: 30%;
+        right: 50%;
+        animation-delay: 2s;
+    }
+
+    .spot:nth-child(18) {
+        top: 60%;
+        right: 70%;
+        animation-delay: 3s;
+    }
+
+    .spot:nth-child(19) {
+        top: 80%;
+        right: 90%;
+        animation-delay: 4s;
+    }
+
+    .spot:nth-child(20) {
+        top: 20%;
+        right: 100%;
+        animation-delay: 5s;
+    }
+    
+</style>
+
+<script>
+    const messages = [
+        "🚀 Take the plunge, trust your abilities, and unlock your true potential!"
+    ];
+    let index = 0;
+   
+    function animateText() {
+        let textElement = document.getElementById("liveText");
+        let container = document.getElementById("liveTextContainer");
+        let containerWidth = container.offsetWidth;
+        let textWidth = textElement.offsetWidth;
+
+        // Always start from the left
+        let startPos = -textWidth;
+        let endPos = containerWidth;
+
+        textElement.style.left = startPos + "px";
+        textElement.innerText = messages[index];
+
+        let speed = 2; // Adjust speed here
+        let pos = startPos;
+
+       function moveText() {
+            pos += speed;
+            textElement.style.left = pos + "px";
+
+            if (pos >= endPos) {
+                index = (index + 1) % messages.length; // Change message
+                setTimeout(animateText, 1000); // Pause before switching
+            } else {
+                requestAnimationFrame(moveText);
+            }
+        }
+
+        moveText();
+    }
+
+    animateText(); 
+     
+    function typeWriter(elementId, text, speed) {
+        let i = 0;
+        let element = document.getElementById(elementId);
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
+
+    // Call the typing effect for both texts
+    window.onload = function() {
+        typeWriter("typingEffect1", "Welcome to My Portfolio", 100);  // Adjust speed for the first text
+        setTimeout(function() {
+            typeWriter("typingEffect2", "This is Pwint Phyu Sin", 100);  // Adjust speed for the second text
+        }, 3000); // Delay for second text (adjust as needed)
+    }
+</script>
+
+
